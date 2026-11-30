@@ -112,10 +112,11 @@ export const listProducts = query({
   handler: async (ctx, args) => {
     await requireStaff(ctx);
     const limit = Math.min(Math.max(Math.floor(args.limit || 100), 1), 200);
-    if (args.status) {
+    const status = args.status;
+    if (status) {
       return await ctx.db
         .query("products")
-        .withIndex("by_status_and_name", (q) => q.eq("status", args.status))
+        .withIndex("by_status_and_name", (q) => q.eq("status", status))
         .take(limit);
     }
 
