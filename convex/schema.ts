@@ -20,6 +20,14 @@ export const printJobStatus = v.union(
   v.literal("cancelled"),
 );
 export const printJobDestination = v.union(v.literal("kitchen"), v.literal("counter"));
+export const productStatus = v.union(v.literal("active"), v.literal("inactive"), v.literal("archived"));
+export const inventoryMovementType = v.union(
+  v.literal("initial"),
+  v.literal("purchase"),
+  v.literal("sale"),
+  v.literal("adjustment"),
+  v.literal("waste"),
+);
 const orderItemModifier = v.object({
   groupId: v.string(),
   groupName: v.string(),
@@ -127,6 +135,7 @@ export default defineSchema({
     fulfillmentType: fulfillmentType,
     sortIndex: v.number(),
   }).index("by_printJobId_and_sortIndex", ["printJobId", "sortIndex"]),
+
   textPrintJobs: defineTable({
     code: v.string(),
     label: v.string(),
@@ -145,9 +154,65 @@ export default defineSchema({
   })
     .index("by_status_and_createdAt", ["status", "createdAt"])
     .index("by_status_and_lockedAt", ["status", "lockedAt"]),
+
   menuCatalogSnapshots: defineTable({
     key: v.string(),
     catalog: v.any(),
     updatedAt: v.number(),
   }).index("by_key", ["key"]),
+
+  productCategories: defineTable({
+    name: v.string(),
+    slug: v.string(),
+    description: v.optional(v.string()),
+    sortIndex: v.number(),
+    isActive: v.boolean(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_slug", ["slug"])
+    .index("by_isActive_and_sortIndex", ["isActive", "sortIndex"]),
+
+  products: defineTable({
+    sku: v.string(),
+    name: v.string(),
+    description: v.optional(v.string()),
+    categoryId: v.optional(v.id("productCategories")),
+    status: productStatus,
+    priceCents: v.number(),
+    costCents: v.optional(v.number()),
+    stockQuantity: v.number(),
+    lowStockThreshold: v.optional(v.number()),
+    imageUrl: v.optional(v.string()),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_sku", ["sku"])
+    .index("by_status_and_name", ["status", "name"])
+    .index("by_categoryId_and_name", ["categoryId", "name"]),
+
+  customers: defineTable({
+    name: v.string(),
+    phone: v.optional(v.string()),
+    email: v.optional(v.string()),
+    notes: v.optional(v.string()),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_phone", ["phone"])
+    .index("by_email", ["email"])
+    .index("by_createdAt", ["createdAt"]),
+
+  inventoryMovements: defineTable({
+    productId: v.id("products"),
+    type: inventoryMovementType,
+    quantity: v.number(),
+    unitCostCents: v.optional(v.number()),
+    reason: v.string(),
+    reference: v.optional(v.string()),
+    createdBy: v.optional(v.string()),
+    createdAt: v.number(),
+  })
+    .index("by_productId_and_createdAt", ["productId", "createdAt"])
+    .index("by_type_and_createdAt", ["type", "createdAt"]),
 });

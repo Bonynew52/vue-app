@@ -448,6 +448,44 @@ export const createPickup = mutation({
   },
 });
 
+export const createSocialDm = mutation({
+  args: {
+    channel: v.union(v.literal("facebook"), v.literal("instagram"), v.literal("whatsapp"), v.literal("other")),
+    customerName: v.optional(v.string()),
+    customerPhone: v.optional(v.string()),
+    customerNote: v.optional(v.string()),
+    items: v.array(orderItemInput),
+  },
+  handler: async (ctx, args) => {
+    await requireStaff(ctx);
+    if (args.items.length === 0) {
+      throw new Error("Agrega al menos un producto.");
+    }
+
+    const channelLabel =
+      args.channel === "facebook"
+        ? "Facebook"
+        : args.channel === "instagram"
+          ? "Instagram"
+          : args.channel === "whatsapp"
+            ? "WhatsApp"
+            : "DM";
+    const customerName = cleanText(args.customerName || "", 80) || channelLabel;
+    const customerPhone = cleanText(args.customerPhone || "", 32) || undefined;
+    const customerNote = cleanText(args.customerNote || "", 300);
+
+    return await createOrderWithItems(ctx, {
+      orderType: "pickup",
+      printTableLabel: channelLabel,
+      customerName,
+      customerNote,
+      customerPhone,
+      source: `social-dm:${args.channel}`,
+      items: args.items,
+    });
+  },
+});
+
 export const mine = query({
   args: {},
   handler: async (ctx) => {

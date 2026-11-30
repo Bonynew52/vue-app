@@ -310,6 +310,8 @@ const CATEGORY_ORDERS = {
   postres: ['Kuky', 'Brauny', 'Chiskay', 'Roles de Canela', 'Gelly', 'Malteadas'],
 }
 
+const VISIBLE_BEVERAGE_CATEGORIES = new Set(['Cofy Chillers', 'Frappe Chillers'])
+
 const PDF_CATEGORY_PLACEHOLDERS = {
   bebidas: [
     {
@@ -322,105 +324,114 @@ const PDF_CATEGORY_PLACEHOLDERS = {
 }
 
 const MONTHLY_SPECIALS = [
-  // Toast, sopa, brownie, rol, galletas y nieves; mantener cada tipo junto.
+  // Comida, nieves, galletas y panes; mantener cada tipo junto.
   {
-    name: 'Nuevo - Toast Chicken Pesto',
-    sourceName: 'Toast Chicken Pesto',
-    description: 'Toast especial de temporada.',
-    sku: 'NUEVO-TOAST-CHICKEN-PESTO',
-    menuId: 'comidas',
-    categoryName: 'Toast',
-    image: '/images/menu/temporada-toast-chicken-pesto.jpg',
-  },
-  {
-    name: 'Nuevo - Sopa de Tortilla',
-    sourceName: 'Sopa de Tortilla',
+    name: 'Tomate Cheddar',
+    sourceName: 'Tomate Cheddar',
     description: 'Especial de temporada.',
-    sku: 'NUEVO-SOPA-DE-TORTILLA',
+    sku: 'NUEVO-DICIEMBRE-TOMATE-CHEDDAR',
     menuId: 'comidas',
-    categoryName: 'Sopas',
-    image: '/images/menu/nuevo-sopa-de-tortilla.jpg',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-tomate-cheddar.jpg',
   },
   {
-    name: 'Nuevo - Brownie Cinnamon Roll Blondie',
-    sourceName: 'Brownie Cinnamon Roll Blondie',
-    description: 'Brownie especial de temporada.',
-    sku: 'NUEVO-BROWNIE-CINNAMON-ROLL-BLONDIE',
-    menuId: 'postres',
-    categoryName: 'Brauny',
-    image: '/images/menu/temporada-brownie-cinnamon-roll-blondie.jpg',
+    name: 'Italian Beef',
+    sourceName: 'Italian Beef',
+    description: 'Especial de temporada.',
+    sku: 'NUEVO-DICIEMBRE-ITALIAN-BEEF',
+    menuId: 'comidas',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-italian-beef.jpg',
   },
   {
-    name: 'Nuevo - Rol Banana Foster',
-    sourceName: 'Rol Banana Foster',
-    description: 'Rol de canela especial de temporada.',
-    sku: 'NUEVO-ROL-BANANA-FOSTER',
+    name: 'Butter Pecan',
+    sourceName: 'Butter Pecan',
+    description: 'Especial de temporada.',
+    sku: 'NUEVO-DICIEMBRE-BUTTER-PECAN',
     menuId: 'postres',
-    categoryName: 'Roles de Canela',
-    image: '/images/menu/temporada-rol-banana-foster.jpg',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-butter-pecan.jpg',
   },
   {
-    name: 'Nuevo - Birthday Cake',
-    sourceName: 'Birthday Cake',
-    description: 'Galleta especial de temporada.',
-    sku: 'NUEVO-GALLETA-BIRTHDAY-CAKE',
+    name: 'Chocolate Abuelita',
+    sourceName: 'Chocolate Abuelita',
+    description: 'Especial de temporada.',
+    sku: 'NUEVO-DICIEMBRE-CHOCOLATE-ABUELITA',
     menuId: 'postres',
-    categoryName: 'Kuky',
-    image: '/images/menu/temporada-galleta-birthday-cake.jpg',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-chocolate-abuelita.jpg',
   },
   {
-    name: 'Nuevo - Chocolate Mint',
-    sourceName: 'Chocolate Mint',
-    description: 'Galleta especial de temporada.',
-    sku: 'NUEVO-GALLETA-CHOCOLATE-MINT',
+    name: 'Chocolate Blanco Naranja',
+    sourceName: 'Chocolate Blanco Naranja',
+    description: 'Especial de temporada.',
+    sku: 'NUEVO-DICIEMBRE-CHOCOLATE-BLANCO-NARANJA',
     menuId: 'postres',
-    categoryName: 'Kuky',
-    image: '/images/menu/temporada-galleta-chocolate-mint.jpg',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-chocolate-blanco-naranja.jpg',
   },
   {
-    name: 'Nuevo - Pan de Muerto',
-    sourceName: 'Pan de Muerto',
-    description: 'Nieve especial de temporada.',
-    sku: 'NUEVO-NIEVE-PAN-DE-MUERTO',
+    name: 'Dulce de Leche',
+    sourceName: 'Dulce de Leche',
+    description: 'Especial de temporada.',
+    sku: 'NUEVO-DICIEMBRE-DULCE-DE-LECHE',
     menuId: 'postres',
-    categoryName: 'Gelly',
-    image: '/images/menu/temporada-nieve-pan-de-muerto.jpg',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-dulce-de-leche.jpg',
   },
   {
-    name: 'Nuevo - Expresso Chocolate Naranja',
-    sourceName: 'Expresso Chocolate Naranja',
-    description: 'Nieve especial de temporada.',
-    sku: 'NUEVO-NIEVE-EXPRESSO-CHOCOLATE-NARANJA',
+    name: 'Ponche de Frutas',
+    sourceName: 'Ponche de Frutas',
+    description: 'Especial de temporada.',
+    sku: 'NUEVO-DICIEMBRE-PONCHE-DE-FRUTAS',
     menuId: 'postres',
-    categoryName: 'Gelly',
-    image: '/images/menu/temporada-nieve-expresso-chocolate-naranja.jpg',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-ponche-de-frutas.jpg',
   },
   {
-    name: 'Nuevo - Chocolate Tortuga',
-    sourceName: 'Chocolate Tortuga',
-    description: 'Nieve especial de temporada.',
-    sku: 'NUEVO-NIEVE-CHOCOLATE-TORTUGA',
+    name: 'Rompope',
+    sourceName: 'Rompope',
+    description: 'Especial de temporada.',
+    sku: 'NUEVO-DICIEMBRE-ROMPOPE',
     menuId: 'postres',
-    categoryName: 'Gelly',
-    image: '/images/menu/temporada-nieve-chocolate-tortuga.jpg',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-rompope.jpg',
   },
   {
-    name: 'Nuevo - Blueberry Coconut',
-    sourceName: 'Blueberry Coconut',
-    description: 'Nieve especial de temporada.',
-    sku: 'NUEVO-NIEVE-BLUEBERRY-COCONUT',
+    name: 'Hot Chocolate',
+    sourceName: 'Hot Chocolate',
+    description: 'Especial de temporada.',
+    sku: 'NUEVO-DICIEMBRE-HOT-CHOCOLATE',
     menuId: 'postres',
-    categoryName: 'Gelly',
-    image: '/images/menu/temporada-nieve-blueberry-coconut.jpg',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-hot-chocolate.jpg',
   },
   {
-    name: 'Nuevo - Pumpkin Cheesecake',
-    sourceName: 'Pumpkin Cheesecake',
-    description: 'Nieve especial de temporada.',
-    sku: 'NUEVO-NIEVE-PUMPKIN-CHEESECAKE',
+    name: 'Maple',
+    sourceName: 'Maple',
+    description: 'Especial de temporada.',
+    sku: 'NUEVO-DICIEMBRE-MAPLE',
     menuId: 'postres',
-    categoryName: 'Gelly',
-    image: '/images/menu/temporada-nieve-pumpkin-cheesecake.jpg',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-maple.jpg',
+  },
+  {
+    name: 'Peppermint Bark',
+    sourceName: 'Peppermint Bark',
+    description: 'Especial de temporada.',
+    sku: 'NUEVO-DICIEMBRE-PEPPERMINT-BARK',
+    menuId: 'postres',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-peppermint-bark.jpg',
+  },
+  {
+    name: 'Rol Pecan Pie',
+    sourceName: 'Rol Pecan Pie',
+    description: 'Especial de temporada.',
+    sku: 'NUEVO-DICIEMBRE-ROL-PECAN-PIE',
+    menuId: 'postres',
+    categoryName: 'Lo nuevo',
+    image: '/images/menu/nuevo-diciembre-rol-pecan-pie.jpg',
   },
 ]
 const MONTHLY_SPECIALS_ENABLED_IN_MENU = false
@@ -670,13 +681,19 @@ function buildCategories(menu, categoryOffset = 0) {
     })
   })
 
-  const categoryEntries = Array.from(groupedProducts.entries())
+  let categoryEntries = Array.from(groupedProducts.entries())
   for (const placeholder of PDF_CATEGORY_PLACEHOLDERS[menu.id] || []) {
     if (!groupedProducts.has(placeholder.categoryName)) {
       groupedProducts.set(placeholder.categoryName, [])
       categoryEntries.push([placeholder.categoryName, groupedProducts.get(placeholder.categoryName)])
     }
     groupedProducts.get(placeholder.categoryName).push({ ...placeholder, isPlaceholder: true })
+  }
+
+  if (menu.id === 'bebidas') {
+    categoryEntries = categoryEntries.filter(([categoryName]) =>
+      VISIBLE_BEVERAGE_CATEGORIES.has(categoryName),
+    )
   }
 
   const categoryOrder = CATEGORY_ORDERS[menu.id]

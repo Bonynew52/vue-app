@@ -38,7 +38,8 @@ async function signIn() {
       throw new Error(result.error.message || 'No se pudo iniciar sesion.')
     }
 
-    await router.replace({ name: 'orders' })
+    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
+    await router.replace(redirect || { name: 'orders' })
   } catch (authError) {
     error.value = authError.message
   } finally {

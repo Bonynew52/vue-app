@@ -8,6 +8,7 @@ import OrderView from '../views/OrderView.vue'
 import OrdersView from '../views/OrdersView.vue'
 import OwnerDmOrderView from '../views/OwnerDmOrderView.vue'
 import PickupView from '../views/PickupView.vue'
+import InventoryView from '../views/InventoryView.vue'
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -52,6 +53,11 @@ export const router = createRouter({
       path: '/pedidos-dm',
       name: 'ownerDmOrders',
       component: OwnerDmOrderView,
+    },
+    {
+      path: '/inventario',
+      name: 'inventory',
+      component: InventoryView,
     },
     {
       path: '/login',
